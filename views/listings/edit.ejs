@@ -1,0 +1,45 @@
+<% layout("/layouts/boilerplate") -%>
+
+<body>
+    <h1 class="offset-2">Edit Listing</h1>
+    <hr class="offset-2"><br>
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" class="col-8 offset-2">
+
+        <div class="mb-3">
+            <label for="title" class="form-label mb-0">Title</label>
+            <input type="text" name="listing[title]" value="<%= listing.title %>" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label mb-0">Description</label>
+            <textarea type="text" name="listing[description]" class="form-control"><%= listing.description %></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label mb-0">Image URL</label>
+            <input type="text" name="listing[image][url]" value="<%= listing.image.url %>" class="form-control">
+        </div>
+
+        <div class="row">
+            <div class="mb-3 col-md-4">
+                <label for="description" class="form-label mb-0">Price</label>
+                <input type="number" name="listing[price]" value="<%= listing.price %>" class="form-control">
+            </div>
+            <div class="mb-3 col-md-8">
+                <label for="description" class="form-label mb-0">Country</label>
+                <input type="text" name="listing[country]" value="<%= listing.country %>" class="form-control">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label mb-0">Location</label>
+            <input type="text" name="listing[location]" value="<%= listing.location %>" class="form-control">
+        </div>
+
+        <button type="submit" class="btn">Edit</button>
+
+    </form>
+
+    <!-- Custom js -->
+    <script src="/js/script.js"></script>
+</body>

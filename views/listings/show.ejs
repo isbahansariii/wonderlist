@@ -1,0 +1,33 @@
+<% layout("/layouts/boilerplate") -%>
+
+<body>
+  <h1 class="offset-2">Listing</h1>
+  <hr class="offset-2" />
+
+  <div class="card col-md-8 card-show offset-2">
+    <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.image.filename %>">
+    <div class="card-body">
+      <p class="card-text card-show-title mb-0"><%= listing.title %></p>
+      <p class="card-text mb-0"><%= listing.description %></p>
+      <p class="card-text mb-0">PKR <%= listing.price.toLocaleString("en-PK") %>/night</p>
+      <p class="card-text mb-0"><%= listing.location %></p>
+      <p class="card-text mb-0"><%= listing.country %></p>
+    </div>
+  </div>
+
+  <div class="btns start offset-2">
+    <a href="/listings/<%= listing._id %>/edit">
+      <button class="btn btn-dark">Edit Listing</button>
+    </a>
+    <form
+      action="/listings/<%= listing._id %>?_method=DELETE"
+      method="post"
+      onsubmit="toConfirm(event)"
+    >
+      <button type="submit" class="btn">Delete Listing</button>
+    </form>
+  </div>
+
+  <!-- Custom js -->
+  <script src="/js/script.js"></script>
+</body>
